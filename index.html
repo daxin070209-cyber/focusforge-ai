@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusForge AI — Study Coach</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.4 1.6 6.6L12 16.4 6.4 20 8 13.4 3 9l6.6-.8z"/></svg>
+    <span>FocusForge&nbsp;AI</span>
+  </div>
+  <span class="badge">Runs 100% in your browser</span>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Study Coach</p>
+  <h1>Turn messy notes into a plan you will actually follow.</h1>
+  <p class="lede">Paste your notes, set the exam date and the minutes you really have. FocusForge builds the schedule, flashcards, and practice questions around your real life — no account, no uploads.</p>
+</section>
+
+<main>
+  <section class="panel" aria-labelledby="inputTitle">
+    <div class="panel-head">
+      <span class="step">01</span>
+      <h2 id="inputTitle">Your notes</h2>
+    </div>
+    <label>Subject
+      <input id="subject" value="Biology — Cell respiration">
+    </label>
+    <div class="row">
+      <label>Exam date
+        <input id="examDate" type="date">
+      </label>
+      <label>Minutes per day
+        <input id="minutes" type="number" min="10" max="480" value="60">
+      </label>
+    </div>
+    <label>Notes <span class="hint">paste anything</span>
+      <textarea id="notes" rows="9">Cell respiration converts glucose and oxygen into ATP, carbon dioxide, and water. Glycolysis happens in the cytoplasm and produces a small amount of ATP. The Krebs cycle happens in the mitochondrial matrix and releases carbon dioxide. The electron transport chain happens on the inner mitochondrial membrane and produces most ATP. Photosynthesis stores energy in glucose, while respiration releases energy from glucose.</textarea>
+    </label>
+    <button id="build" class="primary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 12.5H11L9.5 22 19 10.5h-6.5z"/></svg>
+      Build my study plan
+    </button>
+    <p class="note">Privacy: all processing is local. No notes leave this device.</p>
+  </section>
+
+  <section class="panel" id="outputCard" aria-labelledby="planTitle">
+    <div class="panel-head">
+      <span class="step">02</span>
+      <h2 id="planTitle">Your plan</h2>
+    </div>
+    <div id="summary" class="summary">Press “Build my study plan” to generate a plan.</div>
+
+    <h3>Key concepts detected</h3>
+    <div id="concepts" class="chips"></div>
+
+    <h3>Day-by-day schedule</h3>
+    <div id="schedule"></div>
+
+    <h3>Flashcards</h3>
+    <div id="flashcards"></div>
+
+    <h3>Practice questions</h3>
+    <div id="questions"></div>
+
+    <button id="exportBtn" class="secondary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+      Export plan (.md)
+    </button>
+  </section>
+</main>
+
+<footer>
+  <p>FocusForge AI uses local NLP heuristics (keyword extraction, cloze generation, spaced repetition). It does not replace your textbook — always verify facts against your course materials.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
